@@ -1,1 +1,2 @@
 *.lore linguist-language=TypeScript linguist-detectable=false
+*.cfg linguist-detectable=false
