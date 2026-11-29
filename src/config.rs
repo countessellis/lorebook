@@ -24,6 +24,7 @@ pub(crate) fn init() -> Config {
       "-V".to_string(),
     ],
     arguments: Vec::new(),
+    switches: HashMap::new(),
     flags: HashMap::new(),
   };
   configurator.to_config()
