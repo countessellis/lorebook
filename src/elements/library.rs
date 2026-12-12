@@ -1,4 +1,4 @@
-use crate::collections::Table;
+use ellis_std::collections::Table;
 
 use crate::tome::*;
 

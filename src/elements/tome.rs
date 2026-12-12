@@ -1,6 +1,4 @@
-
-
-use crate::collections::Table;
+use ellis_std::collections::Table;
 
 use crate::character::*;
 use crate::story::*;

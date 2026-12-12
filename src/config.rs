@@ -1,6 +1,4 @@
-use std::collections::HashMap;
-
-use crate::collections::config::*;
+use ellis_std::collections::{Config,Configurator,HashMap};
 
 use crate::util;
 

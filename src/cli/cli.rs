@@ -2,7 +2,8 @@ use std::{
   io::{stdin,stdout,Write},
 };
 
-use crate::collections::Config;
+use ellis_std::collections::Config;
+
 use crate::elements::Library;
 use crate::parser::Parser;
 
