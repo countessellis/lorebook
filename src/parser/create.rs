@@ -17,6 +17,10 @@ impl Parser {
       Ok(properties) => properties,
       Err(err)       => return Err(err),
     };
+    let label = match Self::take_string(&mut properties,"label") {
+      Ok(label) => label,
+      Err(err) => return Err(err),
+    };
     let name = match Self::take_string(&mut properties,"name") {
       Ok(name) => name,
       Err(err) => return Err(err),
@@ -24,11 +28,7 @@ impl Parser {
     match element_type {
       "Library" => Ok(Element::Library(Library::new())),
       "Tome" => {
-        let name = match Self::take_string(&mut properties, "name") {
-          Ok(name) => name,
-          Err(err) => return Err(err),
-        };
-        Ok(Element::Tome(Tome::new(&name)))
+        Ok(Element::Tome(Tome::new(&label,&name)))
       },
       "Story" => {
         let name = match Self::take_string(&mut properties, "name") {
@@ -57,9 +57,10 @@ impl Parser {
 
   pub fn create_cli(library: &mut Library, statement: &Vec<&str>) -> Result<String,String> {
     let element: String = statement[1].trim().to_lowercase();
-    let name:    String = statement[2..].join(" ").trim().to_string();
+    let label:   String = statement[2].to_lowercase();
+    let name:    String = statement[3..].join(" ").trim().to_string();
     if element.as_str() == "tome" {
-      let id: u64 = library.create_tome(&name);
+      let id: u64 = library.create_tome(&label,&name);
       Ok(format!("Starting composing a new tome called {}. (id: {})",name,id))
     } else if let Some(tome) = library.active() {
       match element.as_str() {

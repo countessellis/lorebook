@@ -21,8 +21,8 @@ impl CLI {
         if args.len() > 0 {
           self.list(args[0]);
         } else {
-          log::error!("To list things, please specify the thing (stories,characters).");
-          eprintln!("To list things, please specify the thing (stories,characters).");
+          log::error!("To list things, please specify the thing (tomes,stories,settings,characters,things).");
+          eprintln!("To list things, please specify the thing (tomes,stories,settings,characters,things).");
         }
       },
       "add" => {

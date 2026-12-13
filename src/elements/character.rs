@@ -1,28 +1,67 @@
-use crate::setting::*;
-use crate::story::*;
+use ellis_std::collections::Table;
+
+use super::*;
 
 ///////////// Character
 
 #[derive(Debug,Clone)]
 pub struct Character {
-  pub name: String
+  pub name:   String,
+  pub things: Table<Element>,
 }
 
 impl Character {
   pub fn new(name: impl Into<String>) -> Self {
     Self {
-      name: name.into(),
+      name:   name.into(),
+      things: Table::new(),
+    }
+  }
+
+  pub fn join(&self, element: &mut Element) -> u64 {
+    match element {
+      Element::Setting(setting) => {
+        log::info!("Character {}: Joining setting called {}.",self.name,setting.name);
+        setting.add(self.to_element())
+      },
+      Element::Story(story) => {
+        log::info!("Character {}: Joining story called {}.",self.name,story.name);
+        story.add(self.to_element())
+      },
+      _ => {
+        log::warn!("Character {}: Characters don't join elements of type {}.",self.name,element);
+        0
+      }
     }
   }
 
   pub fn join_story(&self, story: &mut Story) -> u64 {
     log::info!("Character {}: Joining story called {}.",self.name,story.name);
-    story.add_character(&self)
+    story.add(self.to_element())
   }
 
   pub fn join_setting(&self, setting: &mut Setting) -> u64 {
     log::info!("Character {}: Joining setting called {}.",self.name,setting.name);
-    setting.add_character(&self)
+    setting.add(self.to_element())
+  }
+
+  pub fn add(&mut self, element: Element) -> u64 {
+    match element {
+      Element::Thing(ref thing) => {
+        let id: u64 = self.things.next();
+        log::info!("Character {}: Now bearing the thing called {}.",self.name,thing.name);
+        self.things.insert(id,element.clone());
+        id
+      },
+      _ => {
+        log::warn!("Character {}: Characters don't bear elements of type {}.",self.name,element);
+        0
+      }
+    }
+  }
+
+  pub fn to_element(&self) -> Element {
+    Element::Character(self.clone())
   }
 
   pub fn to_rust(&self) -> String {

@@ -5,9 +5,10 @@ use super::cli::CLI;
 impl CLI {
   pub(crate) fn list(&mut self, element: &str) {
     if element == "tomes" {
-      let list: Vec<(u64,String)> = self.library.list_tomes();
-      let id_width: usize = list.iter().map(|(id,_)| id).max().map(|id| id.to_string().len()).unwrap_or(0);
-      list.iter().for_each(|(id,name)| println!("{:<width$} {}",id,name,width=id_width));
+      let list: Vec<(u64,String,String)> = self.library.list_tomes();
+      let id_width: usize = list.iter().map(|(id,_,_)| id).max().map(|id| id.to_string().len()).unwrap_or(0);
+      let label_width: usize = list.iter().map(|(_,label,_)| label.len()).max().unwrap_or(0);
+      list.iter().for_each(|(id,label,name)| println!("{:<id_width$} {:<label_width$} {}",id,label,name));
     } else if let Some(tome) = self.library.active() {
       match element {
         "stories" => {

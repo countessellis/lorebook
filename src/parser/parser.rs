@@ -38,18 +38,18 @@ impl Parser {
       match args[0].to_lowercase().as_str() {
         "exit"|"quit" => Ok(String::new()),
         "compose" => {
-          if args.len() > 1 {
+          if args.len() > 2 {
             args.insert(1,"tome");
             Self::create_cli(library,&args)
           } else {
-            Err(format!("To compose a new tome, please include a title."))
+            Err(format!("To compose a new tome, please include a label and a title."))
           }
         },
         "new"|"create" => {
-          if args.len() > 2 {
+          if args.len() > 3 {
             Self::create_cli(library,&args)
           } else {
-            Err(format!("To create a new element, please include the type and a name ('new TYPE NAME')."))
+            Err(format!("To create a new element, please include the type, a label, and a name ('new TYPE LABEL NAME')."))
           }
         },
         _ => Err(format!("Invalid statement: {}",line)),
