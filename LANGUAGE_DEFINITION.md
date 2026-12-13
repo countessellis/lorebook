@@ -12,7 +12,7 @@ AssignmentStatement ::= ('let' | 'has') Identifier '=' CreateExpression ';'
 CreateExpression    ::= 'new' ElementType PropertyBlock?
 LinkStatement       ::= 'add' Identifier 'to' Identifier ('in' Identifier)? ';'
 
-ElementType         ::= 'Library' | 'Tome' | 'Story' | 'Setting' | 'Character' 
+ElementType         ::= 'Library' | 'Tome' | 'Story' | 'Setting' | 'Character' | 'Thing'
 PropertyBlock       ::= '{' PropertyList? '}'
 PropertyList        ::= Property (',' Property)* ','?
 Property            ::= Identifier '=' LiteralValue
@@ -33,10 +33,11 @@ BooleanLiteral      ::= 'true' | 'false'
 * Elements created via `let` are bound to a local variable and automatically registered in the current file's root element.
 * Valid containment relationships (both for `include` and `add`):
   * `Library`: top-level only; accepts `Tome`.
-  * `Tome`: accepts `Story`, `Setting`, and `Character`.
-  * `Story`: accepts `Setting` and `Character`.
-  * `Setting`: accepts `Character`.
-  * `Character`: leaf element (cannot contain child elements).
+  * `Tome`: accepts `Story`, `Setting`, `Character`, and `Thing`.
+  * `Story`: accepts `Setting`, `Character`, and `Thing`.
+  * `Setting`: accepts `Character` and `Thing`.
+  * `Character`: accepts `Thing`
+  * `Thing`: leaf element (cannot contain child elements).
 * The optional `in <Identifier>` clause scopes the target container inside a parent element (e.g., `add <Character> to <Setting> in <Story>;`).
 
 ## Examples
@@ -59,16 +60,22 @@ add aladdin to cave_of_wonders;
 
 // aladdin.lore
 Character { name = "Aladdin" };
+include "lamp.lore";
+
+// lamp.lore
+Thing { name = "Magic Lamp" };
 
 // Single-file Library example
 Library;
 
 has book_one = new Tome { name = "Book of Lore" };
 
+let lamp = new Thing { name = "Magic Lamp" };
 let aladdin = new Character { name = "Aladdin" };
 let cave_of_wonders = new Setting { name = "Cave of Wonders" };
 let wonderous_lamp = new Story { name = "The Wonderous Lamp" };
 
+add lamp to aladdin;
 add aladdin to wonderous_lamp;
 add cave_of_wonders to wonderous_lamp;
 add aladdin to cave_of_wonders in wonderous_lamp;

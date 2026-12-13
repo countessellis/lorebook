@@ -3,20 +3,15 @@
 use lorebook::{Character,Setting,Story,Tome};
 
 pub fn start() -> Tome {
-  let mut tome: Tome = Tome::new(0,&"Book of Lore".to_string());
-  let character: Character = Character::new(1,&"Alladin".to_string());
-  tome.characters.insert(1,character);
-  let mut setting: Setting = Setting::new(1,&"The City of Brass".to_string());
-  let character: Character = Character::new(1,&"Alladin".to_string());
-  setting.characters.insert(1,character);
-  tome.settings.insert(1,setting);
-  let mut story: Story = Story::new(1,&"The City of Brass".to_string());
-  let character: Character = Character::new(1,&"Alladin".to_string());
-  story.characters.insert(1,character);
-  let mut setting: Setting = Setting::new(1,&"The City of Brass".to_string());
-  let character: Character = Character::new(1,&"Alladin".to_string());
-  setting.characters.insert(1,character);
-  story.settings.insert(1,setting);
-  tome.stories.insert(1,story);
-  tome
+  let mut lore: Tome = Tome::new("lore","Book of Lore");
+  let aladdin: Character = Character::new("aladdin","Aladdin");
+  lore.add(aladdin.to_element());
+  let mut city_of_brass: Setting = Setting::new("city_of_brass","The City of Brass");
+  city_of_brass.add(aladdin.to_element());
+  lore.add(city_of_brass.to_element());
+  let mut wonderous_lamp: Story = Story::new("wonderous_lamp","The Wonderous Lamp");
+  wonderous_lamp.add(aladdin.to_element());
+  wonderous_lamp.add(city_of_brass.to_element());
+  lore.add(wonderous_lamp.to_element());
+  lore
 }

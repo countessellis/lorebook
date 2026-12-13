@@ -4,13 +4,15 @@ use super::*;
 
 #[derive(Debug,Clone)]
 pub struct Thing {
-  pub name: String
+  pub label: String,
+  pub name: String,
 }
 
 impl Thing {
-  pub fn new(name: impl Into<String>) -> Self {
+  pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
     Self {
-      name: name.into(),
+      label: label.into(),
+      name:  name.into(),
     }
   }
 

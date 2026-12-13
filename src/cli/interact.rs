@@ -7,8 +7,7 @@ use std::{
 use super::cli::CLI;
 
 use crate::defaults::*;
-
-use crate::parser::Parser;
+use crate::elements::*;
 
 ///////////// CLI
 
@@ -24,7 +23,7 @@ impl CLI {
       let tome = self.library.active();
       let prompt = self.config.get("prompt");
       let template = if prompt.is_empty() { "{}> " } else { &prompt };
-      if let Some(tome) = tome {
+      if let Some(Element::Tome(tome)) = tome {
         print!("{}",template.replace("{}", &tome.name));
       } else {
         print!("{}",prompt);

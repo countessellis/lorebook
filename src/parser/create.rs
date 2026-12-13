@@ -4,7 +4,7 @@ use crate::elements::*;
 ///////////// Parser
 
 impl Parser {
-  pub fn create(id: u64, statement: &str) -> Result<Element,String> {
+  pub fn create(statement: &str) -> Result<Element,String> {
     let details = match statement.trim().strip_prefix("new") {
       Some(details) => details.trim(),
       None => return Err(format!("Expected 'new' expression, got: {}",statement)),
@@ -35,21 +35,21 @@ impl Parser {
           Ok(name) => name,
           Err(err) => return Err(err),
         };
-        Ok(Element::Story(Story::new(&name)))
+        Ok(Element::Story(Story::new(&label,&name)))
       },
       "Setting" => {
         let name = match Self::take_string(&mut properties, "name") {
           Ok(name) => name,
           Err(err) => return Err(err),
         };
-        Ok(Element::Setting(Setting::new(&name)))
+        Ok(Element::Setting(Setting::new(&label,&name)))
       },
       "Character" => {
         let name = match Self::take_string(&mut properties, "name") {
           Ok(name) => name,
           Err(err) => return Err(err),
         };
-        Ok(Element::Character(Character::new(&name)))
+        Ok(Element::Character(Character::new(&label,&name)))
       },
       other => Err(format!("Unknown ElementType: '{}'", other)),
     }
@@ -62,18 +62,18 @@ impl Parser {
     if element.as_str() == "tome" {
       let id: u64 = library.create_tome(&label,&name);
       Ok(format!("Starting composing a new tome called {}. (id: {})",name,id))
-    } else if let Some(tome) = library.active() {
+    } else if let Some(Element::Tome(tome)) = library.active() {
       match element.as_str() {
         "story" => {
-          let id: u64 = tome.create_story(&name);
+          let id: u64 = tome.create_story(&label,&name);
           Ok(format!("Starting to compose a story called {}. (id: {})",name,id))
         },
         "character" => {
-          let id: u64 = tome.create_character(&name);
+          let id: u64 = tome.create_character(&label,&name);
           Ok(format!("Creating new character {}. (id: {})",name,id))
         },
         "setting" => {
-          let id: u64 = tome.create_setting(&name);
+          let id: u64 = tome.create_setting(&label,&name);
           Ok(format!("Creating new setting {}. (id: {})",name,id))
         },
         _ => {

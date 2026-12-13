@@ -1,1 +1,3 @@
 Character { name = "Little Red Riding Hood" };
+
+include "basket.lore";

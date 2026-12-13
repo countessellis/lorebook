@@ -1,9 +1,14 @@
 Tome { name = "Second Book of Lore" };
 
 has arthur = new Character { name = "King Arthur" };
+has lady_of_the_lake = new Character { name = "The Lady of the Lake" };
 has camelot = new Setting { name = "Camelot" };
+has lake = new Setting { name = "The Lake" };
 has round_table = new Story { name = "The Round Table" };
+has excaliber = new Thing { name = "Excaliber" };
 
-add arthur to round_table;
 add camelot to round_table;
+add lake to round_table;
 add arthur to camelot in round_table;
+add lady_of_the_lake to lake in round_table;
+add excaliber to lady_of_the_lake in lake in round_table;

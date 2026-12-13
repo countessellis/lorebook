@@ -1,8 +1,6 @@
 use ellis_std::collections::Config;
 
 use crate::elements::*;
-use super::*;
-use super::helpers::*;
 
 ///////////// Parser
 
@@ -27,7 +25,7 @@ impl Parser {
   pub fn parse(&self, code: &String) -> Result<Element,String> {
     let statements: Vec<&str> = Self::split_outside_quotes(code.as_str(),';');
     for statement in statements {
-      // Do the parsing.
+      log::debug!("Parser: Parsing statement: '{}'.",statement);
     }
     Ok(Element::Library(Library::new()))
   }

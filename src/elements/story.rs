@@ -6,6 +6,7 @@ use super::*;
 
 #[derive(Debug,Clone)]
 pub struct Story {
+  pub label:      String,
   pub name:       String,
   pub characters: Table<Element>,
   pub settings:   Table<Element>,
@@ -13,8 +14,9 @@ pub struct Story {
 }
 
 impl Story {
-  pub fn new(name: impl Into<String>) -> Self {
+  pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
     Self {
+      label:      label.into(),
       name:       name.into(),
       characters: Table::new(),
       settings:   Table::new(),
@@ -83,6 +85,23 @@ impl Story {
     let settings: Vec<(u64,String)> = self.settings.iter().filter_map(|(id,setting)| match setting { Element::Setting(setting) => Some((id,setting.name.clone())), _ => None }).collect();
     log::debug!("Story {}: Returning a list of {} settings.",self.name,settings.len());
     settings
+  }
+
+  pub fn list_things(&self) -> Vec<(u64,String)> {
+    let things: Vec<(u64,String)> = self.things.iter().filter_map(|(id,thing)| match thing { Element::Thing(thing) => Some((id,thing.name.clone())), _ => None }).collect();
+    log::debug!("Story {}: Returning a list of {} things.",self.name,things.len());
+    things
+  }
+
+  pub fn list_things_in_setting(&self, setting: u64) -> Result<Vec<(u64,String)>,String> {
+    match self.settings.get(setting) {
+      Some(Element::Setting(setting)) => {
+        let things: Vec<(u64,String)> = setting.list_things();
+        log::debug!("Story {}: Returning a list of {} things from the setting called {}.",self.name,things.len(),setting.name);
+        Ok(things)
+      },
+      _ => Err(format!("Story {}: No setting with id {} found",self.name,setting)),
+    }
   }
 
   pub fn list_characters_in_setting(&self, setting: u64) -> Result<Vec<(u64,String)>,String> {

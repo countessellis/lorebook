@@ -42,7 +42,7 @@
     },
     "types": {
       "name": "storage.type.lorebook",
-      "match": "\\b(Library|Tome|Story|Setting|Character)\\b"
+      "match": "\\b(Library|Tome|Story|Setting|Character|Thing)\\b"
     },
     "operators": {
       "name": "keyword.operator.assignment.lorebook",

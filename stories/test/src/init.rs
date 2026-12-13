@@ -21,9 +21,14 @@ pub fn run() {
 Settings:
 
 {}
+
+Things:
+
+{}
 ",
-    tome.list_stories().iter().map(|(id,name)| format!("{}: {}",id,name)).collect::<Vec<String>>().join("\n"),
-    tome.list_characters().iter().map(|(id,name)| format!("{}: {}",id,name)).collect::<Vec<String>>().join("\n"),
-    tome.list_settings().iter().map(|(id,name)| format!("{}: {}",id,name)).collect::<Vec<String>>().join("\n"),
+    tome.list_stories().iter().map(|(id,label,name)| format!("{} {}: {}",id,label,name)).collect::<Vec<String>>().join("\n"),
+    tome.list_settings().iter().map(|(id,label,name)| format!("{} {}: {}",id,label,name)).collect::<Vec<String>>().join("\n"),
+    tome.list_characters().iter().map(|(id,label,name)| format!("{} {}: {}",id,label,name)).collect::<Vec<String>>().join("\n"),
+    tome.list_things().iter().map(|(id,label,name)| format!("{} {}: {}",id,label,name)).collect::<Vec<String>>().join("\n"),
   );
 }

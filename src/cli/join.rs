@@ -2,11 +2,13 @@ use super::cli::CLI;
 
 use crate::util;
 
+use crate::elements::*;
+
 ///////////// CLI
 
 impl CLI {
   pub(crate) fn join(&mut self, args: &Vec<&str>) {
-    if let Some(tome) = self.library.active() {
+    if let Some(Element::Tome(tome)) = self.library.active() {
       match (args[0],args[1].parse::<u64>(),args[3],args[4].parse::<u64>()) {
         ("character",Ok(thing),"story",Ok(add_to)) => {
           match tome.add_character_to_story(thing,add_to) {

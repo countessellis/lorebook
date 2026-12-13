@@ -18,6 +18,12 @@ let arthur = new Character { name = "King Arthur" };
 let red = new Character { name = "Little Red Riding Hood" };
 let wolf = new Character { name = "The Big Bad Wolf" };
 
+let lamp = new Thing { name = "Magic Lamp" };
+let basket = new Thing { name = "Wicker Basket of Food" };
+
+add lamp to cave_of_wonders;
+add basket to red;
+
 add aladdin to wonderous_lamp;
 add cave_of_wonders to wonderous_lamp;
 add aladdin to cave_of_wonders in wonderous_lamp;

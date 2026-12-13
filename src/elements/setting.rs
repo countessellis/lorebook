@@ -6,14 +6,16 @@ use super::*;
 
 #[derive(Debug,Clone)]
 pub struct Setting {
+  pub label:      String,
   pub name:       String,
   pub characters: Table<Element>,
   pub things:     Table<Element>,
 }
 
 impl Setting {
-  pub fn new(name: impl Into<String>) -> Self {
+  pub fn new(label: impl Into<String>, name: impl Into<String>) -> Self {
     Self {
+      label:      label.into(),
       name:       name.into(),
       characters: Table::new(),
       things:     Table::new(),
@@ -67,6 +69,12 @@ impl Setting {
     let characters: Vec<(u64,String)> = self.characters.iter().filter_map(|(id,character)| match character { Element::Character(character) => Some((id,character.name.clone())), _ => None }).collect();
     log::debug!("Setting {}: Returning a list of {} characters.",self.name,characters.len());
     characters
+  }
+
+  pub fn list_things(&self) -> Vec<(u64,String)> {
+    let things: Vec<(u64,String)> = self.things.iter().filter_map(|(id,thing)| match thing { Element::Thing(thing) => Some((id,thing.name.clone())), _ => None }).collect();
+    log::debug!("Setting {}: Returning a list of {} things.",self.name,things.len());
+    things
   }
 
   pub fn to_element(&self) -> Element {

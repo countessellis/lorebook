@@ -26,46 +26,116 @@ impl Tome {
     }
   }
 
-  pub fn create_story(&mut self, name: &String) -> u64 {
+  pub fn create_story(&mut self, label: &String, name: &String) -> u64 {
     log::info!("Tome {}: Creating new story called {}.",self.name,name);
     let id: u64 = self.stories.next();
-    let story: Story = Story::new(name);
+    let story: Story = Story::new(label,name);
     self.stories.insert(id,story.to_element());
     id
   }
 
-  pub fn create_character(&mut self, name: &String) -> u64 {
+  pub fn create_character(&mut self, label: &String, name: &String) -> u64 {
     log::info!("Tome {}: Creating new character called {}.",self.name,name);
     let id: u64 = self.characters.next();
-    let character: Character = Character::new(name);
+    let character: Character = Character::new(label,name);
     self.characters.insert(id,character.to_element());
     id
   }
 
-  pub fn create_setting(&mut self, name: &String) -> u64 {
+  pub fn create_setting(&mut self, label: &String, name: &String) -> u64 {
     log::info!("Tome {}: Creating new setting called {}.",self.name,name);
     let id: u64 = self.settings.next();
-    let setting: Setting = Setting::new(name);
+    let setting: Setting = Setting::new(label,name);
     self.settings.insert(id,setting.to_element());
     id
   }
 
-  pub fn list_stories(&self) -> Vec<(u64,String)> {
-    let stories: Vec<(u64,String)> = self.stories.iter().filter_map(|(id,story)| match story { Element::Story(story) => Some((id,story.name.clone())), _ => None }).collect();
+  pub fn create_thing(&mut self, label: &String, name: &String) -> u64 {
+    log::info!("Tome {}: Creating new thing called {}.",self.name,name);
+    let id: u64 = self.things.next();
+    let thing: Thing = Thing::new(label,name);
+    self.things.insert(id,thing.to_element());
+    id
+  }
+
+  pub fn add(&mut self, element: Element) -> u64 {
+    match element {
+      Element::Character(ref character) => {
+        let id: u64 = self.characters.next();
+        log::info!("Story {}: Adding the character called {}.",self.name,character.name);
+        self.characters.insert(id,element.clone());
+        log::info!("Story {}: Importing {} things from character.",self.name,character.things.len());
+        for (_,thing) in &character.things {
+          self.add(thing.clone());
+        }
+        id
+      },
+      Element::Setting(ref setting) => {
+        let id: u64 = self.settings.next();
+        log::info!("Story {}: Adding the setting called {}.",self.name,setting.name);
+        self.settings.insert(id,element.clone());
+        log::info!("Story {}: Importing {} characters from setting.",self.name,setting.characters.len());
+        for (_,character) in &setting.characters {
+          self.add(character.clone());
+        }
+        for (_,thing) in &setting.things {
+          self.add(thing.clone());
+        }
+        id
+      },
+      Element::Story(ref story) => {
+        let id: u64 = self.stories.next();
+        log::info!("Tome {}: Adding the story called {}.",self.name,story.name);
+        self.settings.insert(id,element.clone());
+        log::info!("Tome {}: Importing {} settings from story.",self.name,story.settings.len());
+        for (_,setting) in &story.settings {
+          self.add(setting.clone());
+        }
+        log::info!("Tome {}: Importing {} characters from story.",self.name,story.characters.len());
+        for (_,character) in &story.characters {
+          self.add(character.clone());
+        }
+        log::info!("Tome {}: Importing {} things from story.",self.name,story.things.len());
+        for (_,thing) in &story.things {
+          self.add(thing.clone());
+        }
+        id
+      },
+      Element::Thing(ref thing) => {
+        let id: u64 = self.things.next();
+        log::info!("Story {}: Adding the thing called {}.",self.name,thing.name);
+        self.things.insert(id,element.clone());
+        id
+      },
+      _ => {
+        log::warn!("Story {}: Stories don't contain elements of type {}.",self.name,element);
+        0
+      }
+    }
+  }
+
+  pub fn list_stories(&self) -> Vec<(u64,String,String)> {
+    let stories: Vec<(u64,String,String)> = self.stories.iter().filter_map(|(id,story)| match story { Element::Story(story) => Some((id,story.label.clone(),story.name.clone())), _ => None }).collect();
     log::debug!("Tome {}: Returning a list of {} stories.",self.name,stories.len());
     stories
   }
 
-  pub fn list_characters(&self) -> Vec<(u64,String)> {
-    let characters: Vec<(u64,String)> = self.characters.iter().filter_map(|(id,character)| match character { Element::Character(character) => Some((id,character.name.clone())), _ => None }).collect();
+  pub fn list_characters(&self) -> Vec<(u64,String,String)> {
+    let characters: Vec<(u64,String,String)> = self.characters.iter().filter_map(|(id,character)| match character { Element::Character(character) => Some((id,character.label.clone(),character.name.clone())), _ => None }).collect();
     log::debug!("Tome {}: Returning a list of {} characters.",self.name,characters.len());
     characters
   }
 
-  pub fn list_settings(&self) -> Vec<(u64,String)> {
-    let settings: Vec<(u64,String)> = self.settings.iter().filter_map(|(id,setting)| match setting { Element::Setting(setting) => Some((id,setting.name.clone())), _ => None }).collect();
+  pub fn list_settings(&self) -> Vec<(u64,String,String)> {
+    let settings: Vec<(u64,String,String)> = self.settings.iter().filter_map(|(id,setting)| match setting { Element::Setting(setting) => Some((id,setting.label.clone(),setting.name.clone())), _ => None }).collect();
     log::debug!("Tome {}: Returning a list of {} settings.",self.name,settings.len());
     settings
+  }
+
+  pub fn list_things(&self) -> Vec<(u64,String,String)> {
+    let things: Vec<(u64,String,String)> = self.things.iter().filter_map(|(id,thing)| match thing { Element::Thing(thing) => Some((id,thing.label.clone(),thing.name.clone())), _ => None }).collect();
+    log::debug!("Tome {}: Returning a list of {} things.",self.name,things.len());
+    things
   }
 
   pub fn list_characters_in_story(&self, story_id: u64) -> Result<Vec<(u64,String)>,String> {
@@ -90,6 +160,17 @@ impl Tome {
     }
   }
 
+  pub fn list_things_in_story(&self, story_id: u64) -> Result<Vec<(u64,String)>,String> {
+    match self.stories.get(story_id) {
+      Some(Element::Story(story)) => {
+        let things: Vec<(u64,String)> = story.list_things();
+        log::debug!("Tome {}: Returning a list of {} things from the story called {}.",self.name,things.len(),story.name);
+        Ok(things)
+      },
+      _ => Err(format!("Tome {}: No story with id {} found",self.name,story_id)),
+    }
+  }
+
   pub fn list_characters_in_setting_in_story(&self, story_id: u64, setting_id: u64) -> Result<Vec<(u64,String)>,String> {
     match self.stories.get(story_id) {
       Some(Element::Story(story)) => {
@@ -102,6 +183,23 @@ impl Tome {
         };
         log::debug!("Tome {}: Returning a list of {} settings from the story called {}.",self.name,settings.len(),story.name);
         Ok(settings)
+      },
+      _ => Err(format!("Tome {}: No story with id {} found",self.name,story_id)),
+    }
+  }
+
+  pub fn list_things_in_setting_in_story(&self, story_id: u64, setting_id: u64) -> Result<Vec<(u64,String)>,String> {
+    match self.stories.get(story_id) {
+      Some(Element::Story(story)) => {
+        let things: Vec<(u64,String)> = match story.list_things_in_setting(setting_id) {
+          Ok(things) => things,
+          Err(err) => {
+            log::error!("Tome {}: Failed to get list of things from setting in story: {}",self.name,err);
+            return Err(format!("Tome {}: Failed to get list of things from setting in story: {}",self.name,err));
+          }
+        };
+        log::debug!("Tome {}: Returning a list of {} settings from the story called {}.",self.name,things.len(),story.name);
+        Ok(things)
       },
       _ => Err(format!("Tome {}: No story with id {} found",self.name,story_id)),
     }
