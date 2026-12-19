@@ -1,8 +1,9 @@
 use std::{env::{args,Args},fmt,str::FromStr};
 
+use ellis_std::util;
+
 use crate::defaults::*;
 
-use crate::util;
 
 ///////////// Mode
 
@@ -15,7 +16,7 @@ pub(crate) enum Mode {
 
 impl Default for Mode {
   fn default() -> Self {
-    let bin_name: String = util::bin_name();
+    let bin_name: String = util::bin_name(BUILD_NAME);
     let bin_name: &str = if let Some(index) = bin_name.find(".") { &bin_name[..index] } else { &bin_name };
     let mode: &str = if let Some(index) = bin_name.find("-") { &bin_name[index+1..] } else { DEFAULT_MODE };
     match mode {

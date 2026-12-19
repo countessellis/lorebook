@@ -1,6 +1,6 @@
-use super::cli::CLI;
+use ellis_std::util;
 
-use crate::util;
+use super::cli::CLI;
 
 use crate::elements::*;
 
