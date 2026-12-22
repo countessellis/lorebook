@@ -4,16 +4,20 @@ use std::{
 
 use ellis_std::collections::Config;
 
-use crate::elements::Library;
+use super::*;
+
+use crate::elements::*;
 use crate::parser::Parser;
 
 ///////////// CLI
 
 #[derive(Clone)]
 pub(crate) struct CLI {
-  pub(crate) config:  Config,
-  pub(crate) library: Library,
-  pub(crate) parser:  Parser,
+  pub(crate) config:     Config,
+  pub(crate) library:    Library,
+  pub(crate) parser:     Parser,
+  pub(crate) subsystems: Subsystems,
+  pub(crate) listeners:  SubsystemListeners,
 }
 
 impl CLI {
@@ -29,10 +33,22 @@ impl CLI {
     let mut library: Library = Library::new();
     let id: u64 = library.create_tome(label.trim(),name.trim());
     library.set_active(id);
+    let mut subsystems: Subsystems = Default::default();
+    let mut listeners: SubsystemListeners = Default::default();
+    let mut cli_config: Config = config.clone();
+    let tome = library.active();
+    let prompt = config.get("prompt");
+    let template = if prompt.is_empty() { "{}> " } else { &prompt };
+    if let Some(Element::Tome(tome)) = tome {
+      cli_config.set(&"prompt".to_string(),&format!("{}",template.replace("{}", &tome.name)));
+    }
+    ellis_std::interfaces::CLI::init(&cli_config,&listeners.add("cli"),&subsystems.add("cli"));
     Self {
-     config:  config.clone(),
-     library: library,
-     parser:  Parser::new(&config),
+     config:     config.clone(),
+     library:    library,
+     parser:     Parser::new(&config),
+     subsystems: subsystems,
+     listeners:  listeners,
     }
   }
 }

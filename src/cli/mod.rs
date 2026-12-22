@@ -7,3 +7,5 @@ pub(crate) mod open;
 pub(crate) mod process;
 
 pub(crate) use cli::CLI;
+
+pub(crate) use ellis_std::protocol::*;
