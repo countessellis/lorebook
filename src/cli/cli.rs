@@ -8,6 +8,7 @@ use super::*;
 
 use crate::elements::*;
 use crate::parser::Parser;
+use crate::defaults::*;
 
 ///////////// CLI
 
@@ -42,7 +43,7 @@ impl CLI {
     if let Some(Element::Tome(tome)) = tome {
       cli_config.set(&"prompt".to_string(),&format!("{}",template.replace("{}", &tome.name)));
     }
-    ellis_std::interfaces::CLI::init(&cli_config,&listeners.add("cli"),&subsystems.add("cli"));
+    ellis_std::interfaces::CLI::init(&cli_config,&LOREBOOK_SYNTAX,&listeners.add("cli"),&subsystems.add("cli"));
     Self {
      config:     config.clone(),
      library:    library,

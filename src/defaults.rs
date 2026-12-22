@@ -36,11 +36,41 @@ pub const DEFAULT_CONFIG_DIR:  &str = "config";
 pub const DEFAULT_CONFIG_FILE: &str = "lorebook.cfg";
 
 // Lorebook Defaults:
-pub(crate) const MODE_LIST:      &[&str] = &[ "cli","help"];
-pub(crate) const DEFAULT_MODE:   &str = "cli";
-pub(crate) const DEFAULT_WAIT:   u64  = 1;
-pub(crate) const DEFAULT_INTRO:  &str = "  Long ago, when the dew of creation was fresh upon the fresh upon the heather, and the mists had not yet parted, and the stars in the skup were still few and bright...\n\n  Let us tell a tale together!\n";
-pub(crate) const DEFAULT_PROMPT: &str = "[Lorebook] {}> ";
+pub(crate) const MODE_LIST:       &[&str] = &[ "cli","help"];
+pub(crate) const DEFAULT_MODE:    &str = "cli";
+pub(crate) const DEFAULT_WAIT:    u64  = 1;
+pub(crate) const DEFAULT_INTRO:   &str = "  Long ago, when the dew of creation was fresh upon the fresh upon the heather, and the mists had not yet parted, and the stars in the skup were still few and bright...\n\n  Let us tell a tale together!\n";
+pub(crate) const DEFAULT_PROMPT:  &str = "[Lorebook] {}> ";
+pub(crate) const LOREBOOK_SYNTAX: &[&str] = &[
+  "open",
+  "compose",
+  "new tome",
+  "new story",
+  "new setting",
+  "new character",
+  "new thing",
+  "create tome",
+  "create story",
+  "create setting",
+  "create character",
+  "create thing",
+  "contents",
+  "list",
+  "list tome",
+  "list story",
+  "list setting",
+  "list character",
+  "list thing",
+  "add thing * to character",
+  "add thing * to setting",
+  "add thing * to story",
+  "add character * to setting",
+  "add character * to story",
+  "add setting * to story",
+  "export as",
+  "exit",
+  "quit",
+];
 
 
 // Includes:
