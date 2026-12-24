@@ -2,7 +2,10 @@ use std::{
   io::{stdin,stdout,Write},
 };
 
-use ellis_std::collections::Config;
+use ellis_std::{
+  collections::Config,
+  interfaces::{CompletionDictionary,CLIConfig},
+};
 
 use super::*;
 
@@ -14,7 +17,7 @@ use crate::defaults::*;
 
 #[derive(Clone)]
 pub(crate) struct CLI {
-  pub(crate) config:     Config,
+  //pub(crate) config:     Config,
   pub(crate) library:    Library,
   pub(crate) parser:     Parser,
   pub(crate) subsystems: Subsystems,
@@ -43,10 +46,11 @@ impl CLI {
     if let Some(Element::Tome(tome)) = tome {
       cli_config.set(&"prompt".to_string(),&format!("{}",template.replace("{}", &tome.name)));
     }
-    ellis_std::interfaces::CLI::init(&cli_config,&LOREBOOK_SYNTAX,&listeners.add("cli"),&subsystems.add("cli"));
+    let cli_config: CLIConfig = CLIConfig { prompt: config.get("prompt"), intro: config.get("intro"), syntax: CompletionDictionary::new(LOREBOOK_SYNTAX) };
+    ellis_std::interfaces::CLI::init(&cli_config,&listeners.add("cli"),&subsystems.add("cli"));
     subsystems.finalize();
     Self {
-     config:     config.clone(),
+     //config:     config.clone(),
      library:    library,
      parser:     Parser::new(&config),
      subsystems: subsystems,

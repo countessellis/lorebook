@@ -1,14 +1,9 @@
 use crossbeam_channel::RecvTimeoutError;
 use std::{
-  io::{stdin,stdout,Write},
-  thread,
   time::Duration,
 };
 
 use super::*;
-
-use crate::defaults::*;
-use crate::elements::*;
 
 ///////////// CLI
 

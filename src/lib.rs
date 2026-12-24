@@ -2,13 +2,13 @@ pub mod init;
 pub mod logger;
 
 pub mod elements;
+pub mod parser;
 
 pub(crate) mod cli;
 pub(crate) mod config;
 pub(crate) mod defaults;
 pub(crate) mod help;
 pub(crate) mod mode;
-pub(crate) mod parser;
 pub(crate) mod splash;
 pub(crate) mod version;
 
