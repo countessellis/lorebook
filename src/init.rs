@@ -20,7 +20,7 @@ pub fn run() {
       println!("{}",splash());
       println!("{}",version());
       let mut cli: CLI = CLI::new(&config);
-      cli.run();
+      cli.interact();
     },
     Mode::Help => {
       let help: Help = Help::new(&config);

@@ -44,6 +44,7 @@ impl CLI {
       cli_config.set(&"prompt".to_string(),&format!("{}",template.replace("{}", &tome.name)));
     }
     ellis_std::interfaces::CLI::init(&cli_config,&LOREBOOK_SYNTAX,&listeners.add("cli"),&subsystems.add("cli"));
+    subsystems.finalize();
     Self {
      config:     config.clone(),
      library:    library,

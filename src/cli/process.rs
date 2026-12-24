@@ -34,6 +34,10 @@ impl CLI {
       "export" => {
         self.export(&args)
       },
+      "exit"|"quit" => {
+        self.subsystems.exit_all();
+        SubsystemResponse::Exit
+      },
       _ => {
         SubsystemResponse::Error(format!("Command {} not implemented.",command))
       },
